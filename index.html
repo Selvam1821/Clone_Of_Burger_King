@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Burger King</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="Login" href="Login.html">
+  <link rel="Register" href="register.html">
+  <link rel="icon" type="image/x-icon" href="5787016.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background-color: #e39740;
+    }
+    /* Navbar */
+    .navbar {
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* Marquee */
+    marquee {
+      background:#ffefc1;
+      color:#600002;
+      font-size:20px;
+      padding:8px 0;
+    }
+    /* Main image section */
+    .main-content {
+      padding: 20px 10px;
+      display: flex;
+      justify-content: center;
+      background-color: #5a0000;
+    }
+    .store-image {
+      max-width: 1500px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    /* Paneer Section */
+    .paneer-section {
+      background: #fff;
+      margin: 40px auto 0;
+      padding: 30px 10px 40px;
+      border-radius: 18px;
+      box-shadow: 0 4px 22px rgba(110, 0, 2, 0.1);
+      max-width: 1400px;
+    }
+    .paneer-section h1 {
+      text-align: center;
+      margin-top: 0;
+      font-size: 2em;
+    }
+    .paneer-section h5 {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #1a1a1a;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .crown {
+      font-size: 1em;
+      vertical-align: middle;
+    }
+    .paneer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      justify-content: center;
+      align-items: center;
+    }
+    .paneer-video {
+      flex: 1 1 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .video-iframe-wrapper {
+      background: #175214;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .paneer-text {
+      flex: 2 1 260px;
+    }
+    .paneer-text p {
+      font-size: 1.40em;
+      color: #555;
+      line-height: 1.62;
+      margin-bottom: 0;
+    }
+    .paneer-text a {
+      color: #0033ff;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+h1.takeoff-title {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+      text-align: left;
+      margin-left: 5%;
+      margin-top: 40px;
+      color: #601a18;
+    }
+
+    .combos-container {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0 5%;
+    }
+
+    .combo-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(50, 50, 50, 0.08);
+      width: 370px;
+      padding: 26px 24px 24px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* Card hover effect */
+    .combo-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(96, 26, 24, 0.25);
+      background-color: #fff5f5;
+    }
+
+    .combo-card img.combo-img {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      object-fit: cover;
+      max-height: 150px;
+      transition: transform 0.4s ease;
+    }
+
+    /* Image zoom on hover */
+    .combo-card:hover .combo-img {
+      transform: scale(1.08);
+    }
+
+    .combo-title-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .combo-title {
+      font-size: 1.35em;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-right: 10px;
+      color: #333;
+    }
+
+    .icon-mark {
+      width: 18px;
+      height: 18px;
+    }
+
+    .combo-desc {
+      font-size: 1em;
+      color: #555;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      max-height: 41px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .combo-price-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin-top: auto;
+      gap: 1em;
+      justify-content: space-between;
+    }
+
+    .combo-price {
+      font-size: 1.28em;
+      font-weight: bold;
+      color: #202020;
+    }
+
+    .combo-add-btn {
+      padding: 8px 28px;
+      font-size: 1.08em;
+      font-weight: 600;
+      color: #601a18;
+      border: 2px solid #601a18;
+      border-radius: 25px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      outline: none;
+      letter-spacing: 2px;
+    }
+
+    /* Button hover */
+    .combo-add-btn:hover {
+      background: #601a18;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(96, 26, 24, 0.3);
+    }
+    
+
+    /* Explore Button */
+    .explore-btn {
+      display: block;
+      margin: 40px auto 20px;
+      background-color: #602c1d;
+      color: white;
+      padding: 14px 40px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 3++0px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    
+    /* BK Wall Image */
+    .bk-wall-img {
+      display: block;
+      max-width: 90%;
+      height: auto;
+      border-radius: 10px;
+      margin: 0 auto 20px;
+    }
+    /* Disclaimer */
+    .disclaimer {
+      font-size: 25px;
+      color: #333;
+      text-align: center;
+      padding: 10px 20px 40px;
+    }
+    .disclaimer b {
+      font-weight: bold;
+    }
+    /* Footer */
+    .footer {
+      background-color: #222;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-column {
+      flex: 1 1 180px;
+      margin: 20px;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #ccc;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-column ul li:hover {
+      color: #f5b300;
+      cursor: pointer;
+      transform: translateX(5px);
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-buttons img:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      margin-top: 30px;
+      padding-top: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer-social {
+      margin-top: 20px;
+    }
+
+    .footer-social i {
+      font-size: 20px;
+      margin: 0 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .footer-social i:hover {
+      color: #f5b300;
+      transform: scale(1.2);
+    }
+
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .video-iframe-wrapper iframe {
+        width: 100%;
+        height: 250px;
+      }
+    }
+    @media (max-width: 800px) {
+      .combos-container {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+      }
+      .combo-card {
+        width: 94vw;
+        max-width: 380px;
+      }
+    }
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .search-box {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .footer-column {
+        margin: 10px 0;
+        text-align: center;
+      }
+      .app-buttons {
+        display: flex;
+        justify-content: center;
+      }
+      .paneer-row {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .paneer-section {
+        padding: 16px 4px 24px;
+      }
+      .video-iframe-wrapper iframe {
+        width: 95vw;
+        max-width: 320px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo">
+      <span>Burger King</span>
+    </div>
+    <nav class="nav-links">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="near by store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+  <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+  <a href="Login.html"><i class="fas fa-user"></i> Log In</a> <!-- ✅ Link to login page -->
+  <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a> <!-- ✅ Added Register -->
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+</nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Marquee -->
+  <marquee behavior="scroll" direction="right">
+    <p>Born from fire, grilled to perfection.Every bite tells a smoky story. Juicy, bold, and full of flavor. Taste the flame that crowns the King. Only at Burger King 🔥</p>
+  </marquee>
+
+  <br>
+  <br>
+  <!-- Store Image -->
+  <main class="main-content">
+    <img src="1x_web_20250917121830473315_1440x300jpg.jpeg" alt="Burger King Store" class="store-image">
+  </main>
+
+  <!-- Floating Contact Icons -->
+  <div class="social-icon">
+  <div class="social-icons">
+    <a href="https://wa.me/yourwhatsapplink" target="_parent">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+    <a href="https://www.instagram.com/burgerkingindia/" target="_blank" class="instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+    </a>
+    <a href="https://www.linkedin.com/company/burger-king/" target="_blank">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+    </a>
+  </div></div>
+  <style>
+  /* Floating icon container */
+  /* .social-icons{ */
+    /* background-color: #000000; light sky blue */
+      /* display: flex; */
+      /* justify-content: center; */
+      /* align-items: center; */
+      /* height: 200px; */
+      /* width: 80px; */
+      /* margin: 0; */
+      /* font-family: Arial, sans-serif; */
+  /* } */
+    .social-icons {
+      position: fixed;
+      top: 50%;
+      right: 1px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    /* Each icon style */
+    .social-icons a {
+      width: 55px;
+      height: 55px;
+      background-color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .social-icons img {
+      width: 32px;
+      height: 32px;
+    }
+  </style>
+
+  <!-- Fake Paneer Section -->
+  <section class="paneer-section">
+    <h1>About</h1><br>
+    <h5>FAKE PANEER? NOT IN OUR KINGDOM <span class="crown"></span></h5>
+    <div class="paneer-row">
+      <div class="paneer-video">
+        <div class="video-iframe-wrapper">
+          <iframe width="450" height="300" src="https://www.youtube.com/embed/4HFro9RObs8?si=5TGHl4-h8qy9IAg6"
+            title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="paneer-text">
+        <p>
+          There are a lot of rumours around paneer used at Burger King. Let us reassure you that Paneer used in our food is 100% dairy made with real milk. Do watch this video which shows you the truth about our Paneer as well as gives you a glimpse of Burger King's rigorous process and food safety standards. For any more details please connect with
+          <a href="mailto:customercare@burgerking.in">customercare@burgerking.in</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <h1 class="takeoff-title" style="text-align: center;">TAKE OFF COMBOS</h1>
+  <div class="combos-container">
+    <!-- Veg Combo Card -->
+    <div class="combo-card">
+      <img class="combo-img" src="2x_web_20250505062012744616_482x264jpg.jpeg" alt="BK Veggie Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Veggie Burger Meal.</span>
+        <img class="icon-mark" src="download (1).png" alt="Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Veggie Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1035/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+    <!-- Chicken Combo Card -->
+    <div class="combo-card">
+      <img class="combo-img" src="d1096df7268740493c0c16a345b3183a.jpg" alt="BK Chicken Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Chicken Burger Meal.</span>
+        <img class="icon-mark" src="veg.2d5a7ccc.svg" alt="Non-Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Chicken Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1075/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+    <!-- Chicken wings -->
+     <div class="combo-card">
+      <img class="combo-img" src="11ce014e170a96a76cd8a979cbe27dfb.jpg" alt="BK Chicken Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Chicken Burger Meal.</span>
+        <img class="icon-mark" src="veg.2d5a7ccc.svg" alt="Non-Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Chicken Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1075/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+    <!-- Chicken wings -->
+     <div class="combo-card">
+      <img class="combo-img" src="aa7f8a154dac21abb62795d0a9141f0f.jpg" alt="BK Chicken Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Chicken Burger Meal.</span>
+        <img class="icon-mark" src="veg.2d5a7ccc.svg" alt="Non-Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Chicken Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1075/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+    <!-- Chicken wings -->
+     <div class="combo-card">
+      <img class="combo-img" src="95d4d44d627b75068d9c600ecce0c55f.jpg" alt="BK Chicken Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Chicken Burger Meal.</span>
+        <img class="icon-mark" src="veg.2d5a7ccc.svg" alt="Non-Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Chicken Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1075/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+    <!-- Chicken wings -->
+     <div class="combo-card">
+      <img class="combo-img" src="83b3e68cd59ef687f366bd6a84c5dfa5.jpg" alt="BK Chicken Burger Meal">
+      <div class="combo-title-row">
+        <span class="combo-title">BK Chicken Burger Meal.</span>
+        <img class="icon-mark" src="veg.2d5a7ccc.svg" alt="Non-Veg">
+      </div>
+      <div class="combo-desc">
+        2 BK Chicken Burger + Saucy Fries + 2 Cookie Crunch Sundae + 2 Soft Drinks
+      </div>
+      <div class="combo-price-row">
+        <span class="combo-price">₹ 1075/-</span>
+        <button class="combo-add-btn">ADD +</button>
+      </div>
+    </div>
+  </div>
+<br>
+  <br>
+
+  <marquee behavior="scroll" direction="left" scrollamount="6" style="background:#ffffff; padding:10px;">
+    <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="BK Logo" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20230418043518853215_114x101png.jpeg" alt="BK Logo" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240521084156154180_114x101png.jpeg" alt="Burger Meal" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240820054841181521_114x101png.jpeg" alt="BK Wall" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240820071221583238_114x101png.jpeg" alt="BK Logo" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240913115711994846_114x101png.jpeg" alt="Burger Meal" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240920145854024496_114x101png.jpeg" alt="BK Wall" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20240924015513161967_114x101png.jpeg" alt="BK Logo" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20241011043530435677_114x101png.jpeg" alt="Burger Meal" style="height:150px; margin-right:30px;">
+  <img src="1x_web_20250620172742505947_114x101png.jpeg" alt="BK Wall" style="height:150px; margin-right:30px;">
+</marquee>
+<br>
+<br>
+
+    <style>
+        h1{
+            text-align: center;
+        }
+        .box{
+           display: grid; 
+           /* justify-content: center; */
+           grid-template-columns: auto auto auto auto;
+           grid-template-rows: auto auto;
+           gap: 50px;
+           padding: 15px;
+        }
+        .box .Dice{
+            width: 320px;
+            height: 350px;
+            background-color: aliceblue;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .Dice img
+        {
+            height: 250px;
+            width: 300px;
+            justify-content: center;
+        }
+        .Dice h4{
+            text-align: center;
+        }
+        /* Hover effect for card */
+    .box .Dice:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      background-color: #e6f2ff;
+    }
+
+    .Dice img {
+      height: 250px;
+      width: 300px;
+      border-radius: 8px;
+      transition: transform 0.4s ease;
+    }
+    </style>
+
+    <br>
+    <h1>Card</h1>
+    <br>
+    <br>
+    <div class="box">
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="38d0b7a669304fbd5bf0fb836f9e1b28.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="ec5d452af12aefc4e0738dd32c3ca7a2.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="e1c3cc4a89fb564c419de6b1946f0335.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="9ad63f4aae5c60059bb927f4959e76f6.jpg">
+            </div>
+        </div>
+        
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="c1bcc614c4ebd24981b76b5c4f9d924f.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="2b0c58ddf0ff07952b99f70f759f989c.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="641f738880c1d750b860fce5a872e0d0.jpg">
+            </div>
+        </div>
+        <div class="Dice">
+          <br>
+            <h4>UI and Background Design</h4>
+            <br>
+            <div class="Inner">
+                <img src="c1bcc614c4ebd24981b76b5c4f9d924f.jpg">
+            </div>
+        </div>
+    </div>
+    <br><br><br>
+    <br>
+  <!-- Explore Full Menu Button -->
+  <button class="explore-btn">Explore Full Menu</button>
+  <!-- Explore the BK Wall Image -->
+  <div>
+    <img src="1x_web_20250921195202330829_1440x300jpg.jpeg" alt="Explore BK Wall" class="bk-wall-img">
+  </div>
+  <!-- Disclaimer -->
+  <p class="disclaimer">
+    <b>Disclaimer:</b> All Images used are illustrative and strictly for representational purposes only
+  </p>
+<br>
+
+
+<style>
+  /* Table Section Styling */
+  .menu-table-section {
+    margin: 50px auto;
+    max-width: 1400px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(96, 0, 2, 0.15);
+  }
+
+  .menu-table-section h1 {
+    text-align: center;
+    color: #600002;
+    font-size: 2em;
+    margin-bottom: 25px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.1em;
+  }
+
+  th, td {
+    border: 2px solid #e39740;
+    padding: 15px 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background-color: #600002;
+    color: #fff;
+    text-align: center;
+  }
+
+  tr:nth-child(even) {
+    background-color: #fff6ec; }
+  
+  td strong {
+    color: #600002;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+
+    th {
+      display: none;
+    }
+
+    td {
+      padding: 12px;
+      border: none;
+      border-bottom: 1px solid #e39740;
+    }
+
+    td::before {
+      content: attr(data-label);
+      font-weight: bold;
+      color: #600002;
+      display: block;
+      margin-bottom: 5px;
+    }
+  }
+</style>
+
+<section class="menu-table-section">
+  <h1>🍔 Burger King Signature Menu</h1>
+    <table>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th>Amount</th>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Whopper Royalty</strong></td>
+        <td data-label="Description">
+          Freshly flame-grilled, never frozen.<br>
+          Juicy layers stacked to perfection.<br>
+          Every bite crowns your hunger.<br>
+          Taste the legend, feel the flame.<br>
+          <strong>Only at Burger King.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹199</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Golden Fries Magic</strong></td>
+        <td data-label="Description">
+          Crispy, golden, and perfectly salted.<br>
+          Fried fresh for every order.<br>
+          A side that steals the spotlight.<br>
+          Simple, classic, unforgettable.<br>
+          <strong>Rule your meal with fries.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹99</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Cheesy Kingdom</strong></td>
+        <td data-label="Description">
+          Melted cheese that stretches dreams.<br>
+          Flavor that melts your heart.<br>
+          Crafted slow, served hot.<br>
+          Bite by bite, joy unfolds.<br>
+          <strong>Burger King — Melt into happiness.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹179</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Sip Like a King</strong></td>
+        <td data-label="Description">
+          Refreshment that rules the day.<br>
+          Chilled drinks made to cool your fire.<br>
+          From fizz to flavor, all royal.<br>
+          Sip. Smile. Repeat.<br>
+          <strong>Taste royalty in every drop.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹89</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Spicy Crown Feast</strong></td>
+        <td data-label="Description">
+          Crunchy wings with bold attitude.<br>
+          Spice that wakes the royal within.<br>
+          Hot, crispy, and perfectly seasoned.<br>
+          Every bite a fiery delight.<br>
+          <strong>Rule your cravings, King style.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹229</strong></td>
+      </tr>
+
+      <!-- Additional items -->
+      <tr>
+        <td data-label="Item"><strong>King Chicken Royale</strong></td>
+        <td data-label="Description">
+          Juicy chicken patty grilled to perfection.<br>
+          Topped with fresh veggies and sauces.<br>
+          A royal feast for your taste buds.<br>
+          <strong>Only at Burger King.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹209</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Veggie Delight</strong></td>
+        <td data-label="Description">
+          Fresh vegetables stacked high.<br>
+          Layered with cheese and sauces.<br>
+          Healthy, delicious, and satisfying.<br>
+          <strong>Veggie goodness in every bite.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹189</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>King Fries Combo</strong></td>
+        <td data-label="Description">
+          Classic golden fries.<br>
+          Served with a soft drink of your choice.<br>
+          Perfect snack or side dish.<br>
+          <strong>Rule your meal with fries.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹129</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Chocolate Whopper Shake</strong></td>
+        <td data-label="Description">
+          Creamy chocolate shake.<br>
+          Perfect balance of sweet and thick.<br>
+          Sip like a king, indulge your senses.<br>
+          <strong>Shake up your day!</strong>
+        </td>
+        <td data-label="Amount"><strong>₹149</strong></td>
+      </tr>
+
+      <tr>
+        <td data-label="Item"><strong>Royal Chicken Wings</strong></td>
+        <td data-label="Description">
+          Tender wings cooked to perfection.<br>
+          Boldly spiced and crispy.<br>
+          Snack that rules your appetite.<br>
+          <strong>Feel the heat of royalty.</strong>
+        </td>
+        <td data-label="Amount"><strong>₹259</strong></td>
+      </tr>
+    </table>
+</section>
+<br>
+<br>
+
+<section class="contact-section">
+  <h2>Contact Us</h2>
+  <form action="your-server-endpoint" method="POST" class="contact-form">
+    <label for="name">Name *</label>
+    <input type="text" id="name" name="name" required placeholder="Your full name" />
+
+    <label for="email">Email *</label>
+    <input type="email" id="email" name="email" required placeholder="Your email address" />
+
+    <label for="phone">Phone</label>
+    <input type="tel" id="phone" name="phone" placeholder="Your contact number" />
+
+    <label for="message">Message *</label>
+    <textarea id="message" name="message" rows="4" required placeholder="Your message..."></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<style>
+  .contact-section {
+    background: #fff;
+    padding: 30px;
+    max-width: 950px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 22px rgba(110, 0, 2, 0.15);
+  }
+  .contact-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    color: #600002;
+  }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-form label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    padding: 10px;
+    margin-bottom: 18px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    resize: vertical;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: #600002;
+    box-shadow: 0 0 8px rgba(96,0,2,0.3);
+  }
+  .contact-form button {
+    background-color: #600002;
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+  
+</style>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>BK<sup>®</sup>INFO</h4>
+        <ul>
+          <li>About BK<sup>®</sup></li>
+          <li>Fresh Taste</li>
+          <li>Investor Relations</li>
+          <li>FSSAI</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <ul>
+          <li>FAQ's & Support</li>
+          <li>Write to us</li>
+          <li>Careers</li>
+          <li>Customer Care</li>
+          <li>Supply Chain Queries</li>
+          <li>Investor Relations</li>
+          <li>Franchising</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>BK<sup>®</sup>CARES</h4>
+        <ul>
+          <li>Nutrition Information</li>
+          <li>Creating Brighter Futures</li>
+          <li>Trust & Taste</li>
+          <li>COVID-19 Safety</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>LEGAL</h4>
+        <ul>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Promotional T & C</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>DOWNLOAD OUR APP</h4>
+        <div class="app-buttons">
+          <a href="#"><img src="download.png" alt="App Store"></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>
+        <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" width="50" />
+      </div>
+      <p>TM & © 2025 BURGER KING COMPANY LLC. All Rights Reserved.</p>
+      <div class="footer-social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

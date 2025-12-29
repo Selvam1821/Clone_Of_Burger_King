@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger King Franchise Story</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6ebda;
+      margin: 0;
+      padding: 0;
+      color: #3c1c04;
+    }
+
+/* Navbar */
+    .navbar {
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* Section Styling */
+    .story-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 80px 100px;
+      background-color: #f6ebda;
+    }
+
+    .story-text {
+      max-width: 600px;
+    }
+
+    .story-text h3 {
+      color: #e63900;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .story-text h1 {
+      font-size: 50px;
+      line-height: 1.2;
+      color: #4a1f00;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .story-text p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #3b2a1a;
+      margin-bottom: 15px;
+    }
+
+    .story-text h2 {
+      margin-top: 30px;
+      font-size: 22px;
+      color: #4a1f00;
+      font-weight: 700;
+    }
+
+.image-container {
+      position: relative;
+      width: 700px;
+      background-color: #f6ebda;
+    }
+
+    .image-container img {
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .main-image {
+      width: 100%;
+      display: block;
+    }
+
+    .small-img1 {
+      position: absolute;
+      bottom: -40px;
+      left: 30px;
+      width: 320px;
+      height: 150px;
+      transform: rotate(-5deg);
+    }
+
+    .small-img2 {
+      position: absolute;
+      bottom: -40px;
+      right: 30px;
+      width: 320px;
+      transform: rotate(3deg);
+    }
+
+    .image-container img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .image-container {
+        width: 90%;
+      }
+
+      .small-img1,
+      .small-img2 {
+        position: static;
+        transform: none;
+        width: 100%;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo">
+      <span>Burger King</span>
+    </div>
+    <nav class="nav-links">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+  <a href="near by store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+  <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+  <a href="Login.html"><i class="fas fa-user"></i> Log In</a> <!-- ✅ Link to login page -->
+  <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a> <!-- ✅ Added Register -->
+  <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+  <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+</nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Franchise Story Section -->
+  <section class="story-section">
+    <div class="story-text">
+      <h3>Our Burger Franchise Story</h3>
+      <h1>Flame-Grilled<br>Since 1954</h1>
+      <p>
+        At Burger King®, we’ve been serving up mouthwatering burgers since 1954.
+        Each day, over 11 million guests visit a Burger King® restaurant somewhere
+        in the world. With locations in more than 100 countries and US territories,
+        the original Home of the Whopper® has a global reach that other QSR burger
+        franchise opportunities can’t match.
+      </p>
+      <p>
+        We’re the second largest fast food hamburger restaurant franchise in the
+        world, and we’ve done it by serving high-quality, great-tasting, and
+        affordable food in a family-friendly atmosphere.
+      </p>
+      <h2>Locations in 100+ countries & US territories</h2>
+    </div>
+
+    <div class="image-container">
+    <img src="39339e5ee8e1665fb1d967b68e3541fc.jpg" alt="Old Burger King" class="main-image">
+    <img src="22a07a3771fad18eecec808d3b68fcdf.jpg" alt="Vintage Burger King" class="small-img1">
+    <img src="11d96f3a1dd88321b97400a3dba1e350.jpg" alt="Modern Burger King" class="small-img2">
+  </div>
+  </section>
+
+  <div class="section-container">
+    <!-- Left Card -->
+    <div class="card">
+      <img src="65393db8d59710d117a5c8e4_bk-8383.jpg" alt="Best-In-Class Quality">
+      <h2>Best-In-Class Quality</h2>
+      <p>
+        Our restaurants drive product excellence through top-tier food and beverage quality.
+        Guests know they can rely on BK for innovative products with consistently great taste
+        and excellent value.
+      </p>
+    </div>
+
+    <!-- Right Card -->
+    <div class="card">
+      <img src="6537e64d90a87f15588decab_bke4.jpg" alt="Optimized Operations">
+      <h2>Optimized Operations And Continuous Support</h2>
+      <p>
+        Over the last six decades, we’ve fine-tuned the Burger King® system to give our burger
+        franchise owners all the tools they need to thrive. With multiple franchising options
+        available, franchisees can pick the right fit for their goals and hit the ground running.
+        Our restaurant franchise owners can count on our support every step of the way.
+      </p>
+    </div>
+
+    <!-- Left Card -->
+    <div class="card">
+      <img src="653801c7aad5b33f761fd4fb_bke3.jpg" alt="Innovative Guest Experiences">
+      <h2>Innovative Guest Experiences</h2>
+      <p>
+        Our commitment to delivering an excellent experience means we put guests first. We’re committed to finding and developing new technologies that make it easier for guests to choose Burger King®, such as kiosks, delivery options, and double drive-thrus.
+      </p>
+    </div>
+
+    <!-- Right Card -->
+    <div class="card">
+      <img src="653800b366757fed3074a17c_bke6 (1).jpg" alt="Franchisee Engagement">
+      <h2>Franchisee Engagement</h2>
+      <p>
+        At Burger King®, we’re just as passionate about our people as we are about our guests. We know that driving profitability and growth for the brand can’t happen without listening and collaborating with our franchisees.
+      </p>
+    </div>
+  </div>
+  <style>
+    .section-container 
+    {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .card 
+    {
+      background-color: #f6ebda;
+      width: 700px;
+      text-align: left;
+    }
+
+    .card img 
+    {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card img:hover 
+    {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      color: #4a1f14;
+      font-size: 1.6em;
+      font-weight: 800;
+      margin-top: 18px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #4a1f14;
+      line-height: 1.6;
+      font-size: 1.05em;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .section-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        width: 50%;
+      }
+    }
+  </style>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> INFO</h4>
+        <ul>
+          <li>About BK<sup>®</sup></li>
+          <li>Fresh Taste</li>
+          <li>Investor Relations</li>
+          <li>FSSAI</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <ul>
+          <li>FAQ's & Support</li>
+          <li>Write to us</li>
+          <li>Careers</li>
+          <li>Customer Care</li>
+          <li>Supply Chain Queries</li>
+          <li>Investor Relations</li>
+          <li>Franchising</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> CARES</h4>
+        <ul>
+          <li>Nutrition Information</li>
+          <li>Creating Brighter Futures</li>
+          <li>Trust & Taste</li>
+          <li>COVID-19 Safety</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>LEGAL</h4>
+        <ul>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Promotional T & C</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>DOWNLOAD OUR APP</h4>
+        <div class="app-buttons">
+          <a href="#"><img src="download.png" alt="App Store"></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" width="50" />
+      <p>TM & © 2025 BURGER KING COMPANY LLC. All Rights Reserved.</p>
+      <div class="footer-social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+  <style>
+    /* 🔵 Footer */
+    .footer {
+      background-color: #222;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-column {
+      flex: 1 1 180px;
+      margin: 20px;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #ccc;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-column ul li:hover {
+      color: #f5b300;
+      cursor: pointer;
+      transform: translateX(5px);
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-buttons img:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      margin-top: 30px;
+      padding-top: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer-social {
+      margin-top: 20px;
+    }
+
+    .footer-social i {
+      font-size: 20px;
+      margin: 0 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .footer-social i:hover {
+      color: #f5b300;
+      transform: scale(1.2);
+    }  </style>
+
+</body>
+</html>

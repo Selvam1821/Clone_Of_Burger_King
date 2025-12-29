@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger King Cart</title>
+
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* Cart Section */
+    .cart-container {
+      max-width: 900px;
+      margin: 50px auto;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f8b400;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cart-header h2 {
+      color: #600002;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+
+    .cart-item img {
+      height: 70px;
+      width: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .item-details {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .item-details h4 {
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    .item-details p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #600002;
+    }
+
+    .remove-btn {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: #d84315;
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .cart-summary h3 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .checkout-btn {
+      background-color: #f8b400;
+      color: #600002;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background-color: #600002;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo">
+      <span>Burger King</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="nearby-store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+      <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+      <a href="Login.html"><i class="fas fa-user"></i> Log In</a>
+      <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+    </nav>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="cart-container">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <i class="fas fa-shopping-bag fa-2x" style="color:#f8b400;"></i>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="cart-item">
+      <img src="4f326b34e08231c5755c2d687d719897.jpg" alt="Whopper Burger">
+      <div class="item-details">
+        <h4>Whopper Burger</h4>
+        <p>Delicious grilled beef patty with cheese and veggies</p>
+      </div>
+      <span class="price">₹199</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="350842bf6d226450f611d71513014d2a.jpg" alt="Coca Cola">
+      <div class="item-details">
+        <h4>Coca-Cola</h4>
+        <p>Refreshing chilled soft drink (500ml)</p>
+      </div>
+      <span class="price">₹59</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="c77f177e943f6b9eab7bd98f23ec255f.jpg" alt="French Fries">
+      <div class="item-details">
+        <h4>French Fries</h4>
+        <p>Golden crispy fries with ketchup</p>
+      </div>
+      <span class="price">₹99</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="3d0c36737b254dfa87adcfb78658cbd9.jpg" alt="Chicken Wings">
+      <div class="item-details">
+        <h4>Chicken Wings</h4>
+        <p>Spicy and juicy chicken wings (5 pcs)</p>
+      </div>
+      <span class="price">₹149</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="60848925f340bed613beef5b6308f0c7.jpg" alt="Vanilla Ice Cream">
+      <div class="item-details">
+        <h4>Vanilla Ice Cream</h4>
+        <p>Cool and creamy vanilla dessert cup</p>
+      </div>
+      <span class="price">₹79</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="09ffbd293486d00ac42b9038ae26ca38.jpg" alt="Veg Sandwich">
+      <div class="item-details">
+        <h4>Veg Sandwich</h4>
+        <p>Fresh and healthy veggie sandwich with cheese</p>
+      </div>
+      <span class="price">₹129</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <div class="cart-item">
+      <img src="f14e7007806beed9f34ff9cf733e5e52.jpg" alt="Hot Coffee">
+      <div class="item-details">
+        <h4>Hot Coffee</h4>
+        <p>Freshly brewed hot coffee (medium cup)</p>
+      </div>
+      <span class="price">₹99</span>
+      <button class="remove-btn">Remove</button>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <h3>Total: ₹813</h3>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </section>
+
+</body>
+</html>

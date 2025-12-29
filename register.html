@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger King - Register Page (Grid Layout)</title>
+
+  <!-- ✅ Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ========== GLOBAL STYLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #e39740;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      background: 
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('12c9a302f1e5ce2a44ecaaf5bc67f35f.jpg') no-repeat center center/cover;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* ========== REGISTER FORM WRAPPER ========== */
+    .wrapper {
+      margin-top: 100px; /* Space for navbar */
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr; /* Image slightly larger */
+      width: 90%;
+      max-width: 1100px;
+      height: 650px;
+      background-color: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .image-box {
+      background: url('70873b25467eaad3b0e712714b67b87a.jpg') no-repeat center center/cover;
+      height: 100%;
+    }
+
+    .form-container {
+      display: grid;
+      align-content: center;
+      padding: 40px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .input-box {
+      margin-bottom: 18px;
+      display: grid;
+    }
+
+    .input-box label {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-box input:focus {
+      border-color: #ff7043;
+      box-shadow: 0 0 5px rgba(255, 112, 67, 0.5);
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #ff7043;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .register-btn:hover {
+      background-color: #f4511e;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .login-link a {
+      color: #ff7043;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== RESPONSIVE DESIGN ========== */
+    @media (max-width: 768px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .image-box {
+        height: 300px;
+      }
+
+      .form-container {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" />
+      <span>Burger King</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="near by store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+      <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+      <a href="Login.html"><i class="fas fa-user"></i> Log In</a>
+      <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search..." />
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- ✅ REGISTER FORM WRAPPER -->
+  <div class="wrapper">
+    <div class="image-box"></div>
+
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <form>
+        <div class="input-box">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" placeholder="Enter your name" required />
+        </div>
+
+        <div class="input-box">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="input-box">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" required />
+        </div>
+
+        <div class="input-box">
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" placeholder="Re-enter password" required />
+        </div>
+
+        <button type="submit" class="register-btn">Register</button>
+
+        <div class="login-link">
+          Already have an account? <a href="Login.html">Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

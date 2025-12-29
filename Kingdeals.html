@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger King Deals Page</title>
+
+  <!-- ✅ Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* 🔴 Navbar */
+    .navbar {
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* 🟡 KING DEALS SECTION */
+    .king-deals {
+      background: #fff9e6;
+      text-align: center;
+      padding-bottom: 50px;
+    }
+
+    .nav-right {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .nav-right .btn {
+      background: none;
+      border: none;
+      font-weight: bold;
+      color: #6b2a0b;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 15px;
+      transition: 0.3s ease;
+    }
+
+    .nav-right .btn.active {
+      background: #6b2a0b;
+      color: #fff;
+      border-radius: 20px;
+      padding: 8px 16px;
+    }
+
+    .nav-right .btn:hover {
+      background: #f5b300;
+      color: #6b2a0b;
+      border-radius: 20px;
+    }
+
+    .banner {
+      background: #f5b300;
+      padding: 50px 0;
+      color: #6b2a0b;
+    }
+
+    .banner h1 {
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .toggle {
+      margin-top: 20px;
+    }
+
+    .toggle-btn {
+      background: #fff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #6b2a0b;
+      margin: 5px;
+      transition: 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+      background: #6b2a0b;
+      color: #fff;
+    }
+
+    .toggle-btn.active {
+      background: #6b2a0b;
+      color: #fff;
+    }
+
+    /* DEAL CARDS */
+    .top-deals {
+      margin-top: 40px;
+    }
+
+    .top-deals h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 25px;
+    }
+
+    .deal-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .deal-card {
+      width: 320px;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      color: #4b1d0e;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .deal-card.orange {
+      background: #f7931e;
+    }
+
+    .deal-card.beige {
+      background: #f7e0c3;
+    }
+
+    .deal-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .deal-card img {
+      width: 140px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .deal-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .deal-card h3 {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .deal-card p {
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .deal-card button {
+      background: #b12b00;
+      border: none;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .deal-card button:hover {
+      background: #fff;
+      color: #b12b00;
+      border: 2px solid #b12b00;
+    }
+
+    /* 🟠 LIMITED DEALS SECTION */
+    .limited-deals {
+      background: linear-gradient(to right, #f8e7d2, #e2a168);
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .limited-deals h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+    }
+
+    .deal-tabs button {
+      background: #fff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 30px;
+      margin: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #6b2a0b;
+      transition: 0.3s ease;
+    }
+
+    .deal-tabs button:hover {
+      background: #6b2a0b;
+      color: #fff;
+    }
+
+    .deal-tabs .active {
+      background: #6b2a0b;
+      color: #fff;
+    }
+
+    .no-offers {
+      margin-top: 50px;
+      font-weight: bold;
+      color: #2d1607;
+    }
+
+    /* 🟣 BK LOYALTY SECTION */
+    .loyalty {
+      background: #ffcf5b;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .loyalty h2 {
+      font-size: 30px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 30px;
+    }
+
+    .loyalty-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .loyalty-card {
+      width: 300px;
+      padding: 30px;
+      color: #fff;
+      border-radius: 8px;
+      margin: 10px;
+      font-weight: bold;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .loyalty-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+    }
+
+    .loyalty-card img {
+      width: 80px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .loyalty-card:hover img {
+      transform: rotate(10deg);
+    }
+
+    .loyalty-card.blue { background: #0072bb; }
+    .loyalty-card.purple { background: #8224e3; }
+    .loyalty-card.brown { background: #7b3f00; }
+
+    .disclaimer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    /* 🔵 Footer */
+    .footer {
+      background-color: #222;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-column {
+      flex: 1 1 180px;
+      margin: 20px;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #ccc;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-column ul li:hover {
+      color: #f5b300;
+      cursor: pointer;
+      transform: translateX(5px);
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-buttons img:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      margin-top: 30px;
+      padding-top: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer-social {
+      margin-top: 20px;
+    }
+
+    .footer-social i {
+      font-size: 20px;
+      margin: 0 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .footer-social i:hover {
+      color: #f5b300;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔴 Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo">
+      <span>Burger King</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="nearby-store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+      <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+      <a href="Login.html"><i class="fas fa-user"></i> Log In</a>
+      <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+    </nav>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button>Search</button>
+    </div>
+  </header>
+  <br>
+
+  <!-- 🟡 King Deals Section -->
+  <section class="king-deals">
+    <div class="nav-right">
+      <button class="btn active">DINE-IN/TAKEAWAY</button>
+      <button class="btn">DELIVERY</button>
+    </div>
+
+    <div class="banner">
+      <h1>KING DEALS</h1>
+      <div class="toggle">
+        <button class="toggle-btn">ON DELIVERY</button>
+        <button class="toggle-btn active">DINE IN/TAKEAWAY</button>
+      </div>
+    </div>
+
+    <div class="top-deals">
+      <h2>TOP DEALS</h2>
+      <div class="deal-cards">
+        <div class="deal-card orange">
+          <img src="17033781071x1119x5406jpg.jpeg" alt="Large Fries">
+          <h3>FREE <span>Large Fries</span></h3>
+          <p>CODE: LRGFRIES249</p>
+          <button>ORDER NOW</button>
+        </div>
+
+        <div class="deal-card beige">
+          <img src="17033776761x1119x5405jpg.jpeg" alt="Peri Peri Fries">
+          <h3>FREE <span>Peri Peri Fries</span></h3>
+          <p>CODE: PERIPERI299</p>
+          <button>ORDER NOW</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🟠 LIMITED TIME DEALS -->
+  <section class="limited-deals">
+    <h2>LIMITED TIME DEALS</h2>
+    <div class="deal-tabs">
+      <button class="active">King Deals</button>
+      <button>Crown Rewards</button>
+    </div>
+    <p class="no-offers">No offers available !!!</p>
+  </section>
+
+  <!-- 🟣 BK LOYALTY CROWNS -->
+  <section class="loyalty">
+    <h2>BK Loyalty Crowns</h2>
+    <div class="loyalty-grid">
+      <div class="loyalty-card blue">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Burger Icon">
+        <h3>EARN COINS ON<br>EVERY ORDER</h3>
+      </div>
+      <div class="loyalty-card purple">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Crown Icon">
+        <h3>PLAY AND WIN<br>CROWNS</h3>
+      </div>
+      <div class="loyalty-card brown">
+        <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png" alt="Offer Icon">
+        <h3>REDEEM CROWNS FOR<br>EXCLUSIVE OFFERS</h3>
+      </div>
+    </div>
+    <p class="disclaimer">
+      Disclaimer: All images used are illustrative and strictly for representational purposes only.
+    </p>
+  </section>
+
+  <!-- ⚫ Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> INFO</h4>
+        <ul>
+          <li>About BK<sup>®</sup></li>
+          <li>Fresh Taste</li>
+          <li>Investor Relations</li>
+          <li>FSSAI</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <ul>
+          <li>FAQ's & Support</li>
+          <li>Write to us</li>
+          <li>Careers</li>
+          <li>Customer Care</li>
+          <li>Supply Chain Queries</li>
+          <li>Investor Relations</li>
+          <li>Franchising</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> CARES</h4>
+        <ul>
+          <li>Nutrition Information</li>
+          <li>Creating Brighter Futures</li>
+          <li>Trust & Taste</li>
+          <li>COVID-19 Safety</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>LEGAL</h4>
+        <ul>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Promotional T & C</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>DOWNLOAD OUR APP</h4>
+        <div class="app-buttons">
+          <a href="#"><img src="download.png" alt="App Store"></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" width="50">
+      </div>
+      <p>TM & © 2025 BURGER KING COMPANY LLC. All Rights Reserved.</p>
+      <div class="footer-social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

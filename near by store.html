@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burger King Store Locator</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #e39740;
+    }
+
+    /* Navbar */
+    /* Navbar */
+    .navbar {
+      background-color: #600002;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+    }
+
+    .logo span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      padding: 5px 8px;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover {
+      background-color: #f8b400;
+      color: #600002;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .search-box input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      transition: 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #f8b400;
+      outline: none;
+    }
+
+    .search-box button {
+      background-color: rgb(0, 51, 255);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .search-box button:hover {
+      background-color: #002080;
+    }
+
+    /* Search bar below navbar */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin: 40px 0 30px;
+    }
+
+    .search-bar input {
+      width: 60%;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 1px solid #ddd;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: none;
+      background-color: #5c2a15;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Store cards */
+    .store-card {
+      background-color: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .store-card h2 {
+      font-size: 18px;
+      color: #3a1f12;
+      margin-bottom: 5px;
+    }
+
+    .store-card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+
+    .store-card .open-now {
+      color: green;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .store-card .distance {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    /* Store actions */
+    .store-actions {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      font-size: 14px;
+      color: #5c2a15;
+    }
+
+    .store-actions span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    /* Icon buttons on the right */
+    .icon-buttons {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .icon-buttons button {
+      border: none;
+      background-color: #fff;
+      padding: 8px;
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+   /* 🔵 Footer */
+    .footer {
+      background-color: #222;
+      color: #fff;
+      padding: 40px 20px 20px;
+      margin-top: 50px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .footer-column {
+      flex: 1 1 180px;
+      margin: 20px;
+    }
+
+    .footer-column h4 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #ccc;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .footer-column ul li:hover {
+      color: #f5b300;
+      cursor: pointer;
+      transform: translateX(5px);
+    }
+
+    .app-buttons img {
+      height: 40px;
+      margin-right: 10px;
+      margin-top: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .app-buttons img:hover {
+      transform: scale(1.05);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #444;
+      margin-top: 30px;
+      padding-top: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .footer-social {
+      margin-top: 20px;
+    }
+
+    .footer-social i {
+      font-size: 20px;
+      margin: 0 10px;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .footer-social i:hover {
+      color: #f5b300;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" />
+      <span>Burger King</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="near by store.html"><i class="fas fa-map-marker-alt"></i> Nearby Stores</a>
+      <a href="Kingdeals.html"><i class="fas fa-percent"></i> King Deals</a>
+      <a href="Login.html"><i class="fas fa-user"></i> Log In</a>
+      <a href="Register.html"><i class="fas fa-user-plus"></i> Register</a>
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="contact.html"><i class="fas fa-phone"></i> Contact</a>
+    </nav>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search..." />
+      <button>Search</button>
+    </div>
+  </header>
+
+  <!-- Search bar -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search for your location" />
+    <button>Detect location</button>
+  </div>
+
+  <!-- Store Cards -->
+  <div class="store-card">
+    <div class="icon-buttons">
+      <button><i class="fas fa-phone"></i></button>
+      <button><i class="fas fa-location-dot"></i></button>
+    </div>
+    <h2>CRYSTAL MALL, RAJKOT</h2>
+    <p>Store Timing: 10:00 AM - 3:00 AM</p>
+    <p>Crystal Mall, Ground Floor, Opposite Rani Tower, Kalawad Road, Rajkot.</p>
+    <p class="open-now">Open Now</p>
+    <p class="distance">8033.78 km away · 16 days 17 hrs 41 mins</p>
+    <div class="store-actions">
+      <span><i class="fas fa-person-running"></i> Takeaway</span>
+      <span><i class="fas fa-utensils"></i> Dine-in</span>
+    </div>
+  </div>
+
+  <div class="store-card">
+    <div class="icon-buttons">
+      <button><i class="fas fa-phone"></i></button>
+      <button><i class="fas fa-location-dot"></i></button>
+    </div>
+    <h2>CHURCHGATE EXPRESS BLDG, MUMBAI</h2>
+    <p>Store Timing: 7:00 AM - 3:45 AM</p>
+    <p>Express Building, Marine Lines, Churchgate, Mumbai.</p>
+    <p class="open-now">Open Now</p>
+    <p class="distance">8204.27 km away · 17 days 2 hrs 13 mins</p>
+    <div class="store-actions">
+      <span><i class="fas fa-person-running"></i> Takeaway</span>
+      <span><i class="fas fa-utensils"></i> Dine-in</span>
+      <span><i class="fas fa-motorcycle"></i> Delivery</span>
+    </div>
+  </div>
+
+  <div class="store-card">
+    <div class="icon-buttons">
+      <button><i class="fas fa-phone"></i></button>
+      <button><i class="fas fa-location-dot"></i></button>
+    </div>
+    <h2>CHURCHGATE EXPRESS BLDG, MUMBAI</h2>
+    <p>Store Timing: 7:00 AM - 3:45 AM</p>
+    <p>Express Building, Marine Lines, Churchgate, Mumbai.</p>
+    <p class="open-now">Open Now</p>
+    <p class="distance">8204.27 km away · 17 days 2 hrs 13 mins</p>
+    <div class="store-actions">
+      <span><i class="fas fa-person-running"></i> Takeaway</span>
+      <span><i class="fas fa-utensils"></i> Dine-in</span>
+      <span><i class="fas fa-motorcycle"></i> Delivery</span>
+    </div>
+  </div>
+
+  <div class="store-card">
+    <div class="icon-buttons">
+      <button><i class="fas fa-phone"></i></button>
+      <button><i class="fas fa-location-dot"></i></button>
+    </div>
+    <h2>CHURCHGATE EXPRESS BLDG, MUMBAI</h2>
+    <p>Store Timing: 7:00 AM - 3:45 AM</p>
+    <p>Express Building, Marine Lines, Churchgate, Mumbai.</p>
+    <p class="open-now">Open Now</p>
+    <p class="distance">8204.27 km away · 17 days 2 hrs 13 mins</p>
+    <div class="store-actions">
+      <span><i class="fas fa-person-running"></i> Takeaway</span>
+      <span><i class="fas fa-utensils"></i> Dine-in</span>
+      <span><i class="fas fa-motorcycle"></i> Delivery</span>
+    </div>
+  </div>
+
+  <div class="store-card">
+    <div class="icon-buttons">
+      <button><i class="fas fa-phone"></i></button>
+      <button><i class="fas fa-location-dot"></i></button>
+    </div>
+    <h2>CHURCHGATE EXPRESS BLDG, MUMBAI</h2>
+    <p>Store Timing: 7:00 AM - 3:45 AM</p>
+    <p>Express Building, Marine Lines, Churchgate, Mumbai.</p>
+    <p class="open-now">Open Now</p>
+    <p class="distance">8204.27 km away · 17 days 2 hrs 13 mins</p>
+    <div class="store-actions">
+      <span><i class="fas fa-person-running"></i> Takeaway</span>
+      <span><i class="fas fa-utensils"></i> Dine-in</span>
+      <span><i class="fas fa-motorcycle"></i> Delivery</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> INFO</h4>
+        <ul>
+          <li>About BK<sup>®</sup></li>
+          <li>Fresh Taste</li>
+          <li>Investor Relations</li>
+          <li>FSSAI</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <ul>
+          <li>FAQ's & Support</li>
+          <li>Write to us</li>
+          <li>Careers</li>
+          <li>Customer Care</li>
+          <li>Supply Chain Queries</li>
+          <li>Investor Relations</li>
+          <li>Franchising</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>BK<sup>®</sup> CARES</h4>
+        <ul>
+          <li>Nutrition Information</li>
+          <li>Creating Brighter Futures</li>
+          <li>Trust & Taste</li>
+          <li>COVID-19 Safety</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>LEGAL</h4>
+        <ul>
+          <li>Terms & Conditions</li>
+          <li>Privacy Policy</li>
+          <li>Promotional T & C</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>DOWNLOAD OUR APP</h4>
+        <div class="app-buttons">
+          <a href="#"><img src="download.png" alt="App Store"></a>
+          <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <img src="f6b85a9e64c9149a01c6869107c1323c.jpg" alt="Burger King Logo" width="50" />
+      <p>TM & © 2025 BURGER KING COMPANY LLC. All Rights Reserved.</p>
+      <div class="footer-social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-linkedin"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
